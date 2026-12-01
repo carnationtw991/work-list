@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="教師工作助手"/>
 <meta name="mobile-web-app-capable" content="yes"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌼</text></svg>"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet"/>
@@ -18,6 +19,7 @@
 <style>html,body{overflow-x:hidden;overscroll-behavior-y:contain}body{background-color:#FFFBF4;background-image:radial-gradient(circle at 12% 10%,rgba(255,224,206,.45) 0%,transparent 34%),radial-gradient(circle at 88% 16%,rgba(255,228,236,.48) 0%,transparent 32%),radial-gradient(circle at 80% 88%,rgba(232,247,238,.55) 0%,transparent 36%),radial-gradient(#ECCFB8 1.15px,transparent 1.15px);background-size:100% 100%,100% 100%,100% 100%,24px 24px;background-attachment:fixed;color:#5A463B;-webkit-tap-highlight-color:transparent}.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}.safe-pb{padding-bottom:max(0.5rem,env(safe-area-inset-bottom))}@media (max-width:1024px){body{background-attachment:scroll}}@media (max-width:768px){input,select,textarea{font-size:16px!important}}.washi-tape{position:relative}.washi-tape::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-1.6deg);width:124px;height:24px;background-color:rgba(247,179,156,.52);background-image:radial-gradient(rgba(255,255,255,.75) 2px,transparent 2px);background-size:10px 10px;border-radius:5px;box-shadow:0 2px 6px rgba(214,152,118,.18);pointer-events:none}@keyframes taskCompletePop{0%{transform:scale(1);opacity:1}40%{transform:scale(1.025);background-color:#E8F7EE}100%{transform:scale(.95) translateX(18px);opacity:0}}.animate-task-complete{animation:taskCompletePop .42s ease-out forwards}@keyframes floatSoft{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-5px) rotate(1.2deg)}}.animate-float-soft{animation:floatSoft 3.4s ease-in-out infinite}@keyframes sparkleTwinkle{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.25);opacity:1}}.animate-twinkle{animation:sparkleTwinkle 2.4s ease-in-out infinite}@keyframes confettiFall{0%{transform:translate(0,0) scale(1) rotate(0deg);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(.4) rotate(220deg);opacity:0}}.sparkle-particle{position:fixed;pointer-events:none;z-index:100;animation:confettiFall .85s cubic-bezier(.2,.8,.2,1) forwards}@keyframes mascotPop{0%{transform:scale(1)}40%{transform:scale(1.1) rotate(-4deg)}75%{transform:scale(.96) rotate(3deg)}100%{transform:scale(1) rotate(0deg)}}.animate-mascot-pop{animation:mascotPop .45s cubic-bezier(.34,1.56,.64,1)}@media print{body{background:#fff!important}header,footer,#quickAddSection,#filterToolbar,#mobileBottomNav,#toastContainer,.no-print,[data-action]{display:none!important}.washi-tape::before{display:none!important}section,article{box-shadow:none!important;break-inside:avoid}}::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#FFF7EC}::-webkit-scrollbar-thumb{background:#E8CDB8;border-radius:999px}::-webkit-scrollbar-thumb:hover{background:#DAB599}</style>
 </head>
 <body class="min-h-screen font-sans antialiased selection:bg-peachLight selection:text-ink flex flex-col">
+
 <!-- 頂部導覽列 -->
 <header class="sticky top-0 z-30 bg-[#FFFDF8]/92 backdrop-blur-md border-b-2 border-milktea/80">
 <div class="max-w-6xl mx-auto px-3.5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
@@ -40,8 +42,11 @@
 </div>
 </div>
 </header>
+
 <!-- 主內容容器 -->
 <main class="flex-1 w-full max-w-6xl mx-auto px-3.5 sm:px-6 pt-4 sm:pt-5 pb-10 sm:pb-12 space-y-5 sm:space-y-6">
+
+<!-- 小老師療癒鼓勵區 -->
 <section class="relative overflow-hidden bg-gradient-to-r from-[#FFFDF9] via-[#FFF6EC] to-[#FFF2F4] border-2 border-[#F5DDD0] rounded-[28px] p-4 sm:p-5 shadow-stationery flex flex-col md:flex-row items-center justify-between gap-4">
 <div class="flex items-center gap-4 w-full md:w-auto relative z-10">
 <button id="mascotAvatarBtn" type="button" title="點點小老師，抽一句今日暖心鼓勵 💕" class="group relative w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-br from-[#FFF5D6] to-[#FFE8DF] border-2 border-white shadow-sm flex items-center justify-center shrink-0 animate-float-soft hover:ring-2 hover:ring-peach/40 transition cursor-pointer">
@@ -60,6 +65,7 @@
 <p id="todayProgressSub" class="text-[11px] text-inkSoft mt-1.5 text-right">今日已完成 0 / 0 件</p>
 </div>
 </section>
+
 <!-- 統計儀表板 -->
 <section aria-label="工作狀態統計儀表板">
 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 sm:gap-3.5 lg:gap-4">
@@ -70,6 +76,7 @@
 <button type="button" data-stat-filter="completed" class="stat-card col-span-2 sm:col-span-2 md:col-span-1 group text-left bg-gradient-to-b from-white to-[#F0FAF4] border-2 border-[#C6E8D5] hover:border-sage rounded-3xl p-3.5 sm:p-4 shadow-stationery hover:shadow-cardHover hover:-translate-y-1 active:scale-[0.98] transition duration-200 cursor-pointer"><div class="flex items-center justify-between mb-2"><span class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-sageLight border border-sage/25 text-sage flex items-center justify-center text-lg sm:text-xl">🌸</span><span id="statMonthDone" class="font-rounded text-2xl sm:text-3xl font-bold text-sage">0</span></div><div class="font-bold text-sm text-ink group-hover:text-sage transition">本月完成事項</div><div class="text-[11px] sm:text-xs text-inkSoft mt-0.5">點擊查看完成紀錄</div></button>
 </div>
 </section>
+
 <!-- 今天最需要處理的事 -->
 <section aria-label="今天最需要處理的事" class="washi-tape bg-gradient-to-br from-[#FFFDF9] via-[#FFF6EC] to-[#FFF0F2] border-2 border-[#F7CFC0] rounded-[30px] p-5 sm:p-6 shadow-stationery">
 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -82,6 +89,7 @@
 </div>
 <div id="topPriorityList" class="space-y-3"></div>
 </section>
+
 <!-- 3秒快速記一筆 -->
 <section id="quickAddSection" aria-label="快速新增工作" class="bg-white/95 border-2 border-milktea rounded-3xl p-4 sm:p-5 shadow-stationery">
 <form id="quickAddForm" class="space-y-3">
@@ -108,6 +116,7 @@
 </div>
 </form>
 </section>
+
 <!-- 主工作區 -->
 <section id="workspaceSection" class="space-y-4 scroll-mt-20">
 <div class="bg-white/95 border border-milktea rounded-2xl p-2 shadow-stationery flex flex-wrap items-center justify-between gap-2">
@@ -123,6 +132,8 @@
 <button id="btnClearSearch" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-inkSoft hover:text-ink text-xs p-1.5 cursor-pointer" title="清除搜尋">✕</button>
 </div>
 </div>
+
+<!-- 快速篩選與分類列 -->
 <div id="filterToolbar" class="bg-white/90 border border-milktea rounded-2xl p-3 sm:p-3.5 shadow-sm space-y-2.5 sm:space-y-3">
 <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:flex-wrap sm:overflow-visible">
 <span class="text-xs font-semibold text-inkSoft mr-0.5 shrink-0">篩選：</span>
@@ -137,7 +148,11 @@
 </div>
 <div class="flex items-center gap-1.5 pt-2 border-t border-milktea/60 overflow-x-auto no-scrollbar pb-0.5 sm:flex-wrap sm:overflow-visible"><span class="text-xs font-semibold text-inkSoft mr-0.5 shrink-0">分類：</span><div id="categoryFilterChips" class="flex items-center gap-1.5 sm:flex-wrap"></div></div>
 </div>
+
+<!-- 視圖 A：優先排序卡片 -->
 <div id="viewPriority" class="space-y-3"></div>
+
+<!-- 視圖 B：日曆模式 -->
 <div id="viewCalendar" class="hidden space-y-4">
 <div class="bg-white border border-milktea rounded-3xl p-3.5 sm:p-6 shadow-stationery">
 <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3 sm:mb-4">
@@ -153,78 +168,14 @@
 <div id="selectedDateTaskList" class="space-y-2.5"></div>
 </div>
 </div>
+
+<!-- 視圖 C：簡潔清單模式 -->
 <div id="viewList" class="hidden">
-<!-- 手機版零橫向捲動精簡清單 -->
 <div id="compactListMobile" class="md:hidden space-y-2.5"></div>
-<!-- 平板／電腦版表格清單 -->
 <div class="hidden md:block bg-white border border-milktea rounded-3xl shadow-stationery overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="bg-paper border-b border-milktea text-xs font-bold text-inkSoft"><th class="py-3.5 px-4">工作名稱</th><th class="py-3.5 px-3">分類</th><th class="py-3.5 px-3">截止日期</th><th class="py-3.5 px-3">優先程度</th><th class="py-3.5 px-3">狀態</th><th class="py-3.5 px-4 text-right">操作</th></tr></thead><tbody id="compactListBody" class="divide-y divide-milktea/60 text-sm"></tbody></table></div></div>
 </div>
-<div class="flex flex-col md:flex-row items-stretch md:items-center gap-2.5">
-<input id="quickTitleInput" type="text" maxlength="120" placeholder="輸入待辦事項，例如：聯絡小明家長、繳交週會名單..." class="flex-1 px-4 py-2.5 rounded-2xl bg-paper/90 border border-milkteaDark/70 focus:border-peach focus:bg-white focus:ring-2 focus:ring-peach/20 focus:outline-none text-sm text-ink placeholder:text-inkSoft/70 transition"/>
-<div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
-<select id="quickCategorySelect" aria-label="快速選擇分類" class="flex-1 sm:flex-none px-3 py-2.5 rounded-2xl bg-paper border border-milkteaDark/70 focus:border-sage focus:bg-white focus:outline-none text-xs font-semibold text-ink cursor-pointer"></select>
-<select id="quickImportanceSelect" aria-label="快速選擇重要度" class="px-3 py-2.5 rounded-2xl bg-paper border border-milkteaDark/70 focus:border-sage focus:bg-white focus:outline-none text-xs font-semibold text-ink cursor-pointer"><option value="normal">一般</option><option value="important">⭐ 重要</option><option value="very_important">🔥 非常重要</option></select>
-<button type="submit" class="px-5 py-2.5 rounded-2xl bg-sage hover:bg-[#5E9A7A] text-white text-sm font-bold shadow-sm transition active:scale-95 whitespace-nowrap cursor-pointer">＋ 加入</button>
-</div>
-</div>
-<div class="flex flex-wrap items-center gap-1.5 text-xs">
-<span class="text-inkSoft font-semibold mr-1">📅 截止日：</span>
-<button type="button" data-quick-date="today" class="quick-date-chip px-3 py-1 rounded-full font-semibold border transition cursor-pointer">今天</button>
-<button type="button" data-quick-date="tomorrow" class="quick-date-chip px-3 py-1 rounded-full font-semibold border transition cursor-pointer">明天</button>
-<button type="button" data-quick-date="friday" class="quick-date-chip px-3 py-1 rounded-full font-semibold border transition cursor-pointer">本週五</button>
-<button type="button" data-quick-date="nextMonday" class="quick-date-chip px-3 py-1 rounded-full font-semibold border transition cursor-pointer">下週一</button>
-<button type="button" data-quick-date="none" class="quick-date-chip px-3 py-1 rounded-full font-semibold border transition cursor-pointer">暫無期限</button>
-<input id="quickDateInput" type="date" aria-label="自訂快速截止日期" class="ml-auto sm:ml-1 px-2.5 py-1 rounded-full bg-paper border border-milkteaDark/70 text-xs text-ink focus:border-sage focus:outline-none cursor-pointer"/>
-</div>
-</form>
-</section>
-<!-- 主工作區 -->
-<section id="workspaceSection" class="space-y-4">
-<div class="bg-white/95 border border-milktea rounded-2xl p-2 shadow-stationery flex flex-wrap items-center justify-between gap-2">
-<div class="flex flex-wrap items-center gap-1.5 w-full md:w-auto">
-<button type="button" data-view="priority" class="view-tab flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer"><span>🎯</span><span>優先排序</span></button>
-<button type="button" data-view="calendar" class="view-tab flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer"><span>🗓️</span><span>日曆模式</span></button>
-<button type="button" data-view="list" class="view-tab flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer"><span>📋</span><span>工作清單</span></button>
-<button type="button" data-view="completed" class="view-tab flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer"><span>✅</span><span>已完成區</span></button>
-</div>
-<div id="mainSearchWrap" class="relative w-full md:w-64">
-<svg class="w-4 h-4 text-inkSoft absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
-<input id="searchInput" type="text" placeholder="搜尋工作名稱或備註..." class="w-full pl-9 pr-8 py-2 rounded-xl bg-paper border border-milktea focus:border-sage focus:bg-white focus:outline-none text-sm text-ink placeholder:text-inkSoft/70 transition"/>
-<button id="btnClearSearch" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-inkSoft hover:text-ink text-xs p-1 cursor-pointer" title="清除搜尋">✕</button>
-</div>
-</div>
-<div id="filterToolbar" class="bg-white/90 border border-milktea rounded-2xl p-3.5 shadow-sm space-y-3">
-<div class="flex flex-wrap items-center gap-2">
-<span class="text-xs font-semibold text-inkSoft mr-1">快速篩選：</span>
-<button type="button" data-time-filter="all" class="time-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">全部工作 <span data-count-for="all" class="opacity-80"></span></button>
-<button type="button" data-time-filter="today" class="time-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">今日截止 <span data-count-for="today" class="opacity-80"></span></button>
-<button type="button" data-time-filter="overdue" class="time-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">已逾期 <span data-count-for="overdue" class="opacity-80"></span></button>
-<button type="button" data-time-filter="3days" class="time-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">3天內截止 <span data-count-for="3days" class="opacity-80"></span></button>
-<button type="button" data-time-filter="7days" class="time-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">7天內截止 <span data-count-for="7days" class="opacity-80"></span></button>
-<button type="button" data-time-filter="month" class="time-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">本月工作 <span data-count-for="month" class="opacity-80"></span></button>
-<button type="button" data-time-filter="recurring" class="time-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">🔁 循環任務 <span data-count-for="recurring" class="opacity-80"></span></button>
-<button type="button" data-time-filter="completed" class="time-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">✅ 已完成 <span data-count-for="completed" class="opacity-80"></span></button>
-</div>
-<div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-milktea/60"><span class="text-xs font-semibold text-inkSoft mr-1">工作分類：</span><div id="categoryFilterChips" class="flex flex-wrap items-center gap-1.5"></div></div>
-</div>
-<div id="viewPriority" class="space-y-3"></div>
-<div id="viewCalendar" class="hidden space-y-4">
-<div class="bg-white border border-milktea rounded-3xl p-4 sm:p-6 shadow-stationery">
-<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-<div class="flex items-center gap-2"><button id="btnPrevMonth" type="button" class="w-9 h-9 rounded-xl bg-paper hover:bg-milktea border border-milktea flex items-center justify-center text-ink transition cursor-pointer" title="上個月">◀</button><h3 id="calendarMonthLabel" class="font-rounded text-lg sm:text-xl font-bold text-ink min-w-[140px] text-center"></h3><button id="btnNextMonth" type="button" class="w-9 h-9 rounded-xl bg-paper hover:bg-milktea border border-milktea flex items-center justify-center text-ink transition cursor-pointer" title="下個月">▶</button></div>
-<div class="flex items-center gap-2"><button id="btnCalendarToday" type="button" class="px-3 py-1.5 rounded-xl bg-sageLight text-sage hover:bg-sage hover:text-white text-xs font-semibold transition cursor-pointer">回到今天</button><button id="btnCalendarAddOnDate" type="button" class="px-3 py-1.5 rounded-xl bg-peachLight text-peach hover:bg-peach hover:text-white text-xs font-semibold transition cursor-pointer">＋ 新增選定日工作</button></div>
-</div>
-<div class="grid grid-cols-7 gap-1 sm:gap-2 text-center text-xs font-bold text-inkSoft mb-2"><div class="py-1.5 text-blush">日</div><div class="py-1.5">一</div><div class="py-1.5">二</div><div class="py-1.5">三</div><div class="py-1.5">四</div><div class="py-1.5">五</div><div class="py-1.5 text-skySoft">六</div></div>
-<div id="calendarGrid" class="grid grid-cols-7 gap-1 sm:gap-2"></div>
-</div>
-<div class="bg-white border border-milktea rounded-3xl p-4 sm:p-5 shadow-stationery">
-<div class="flex flex-wrap items-center justify-between gap-2 mb-3"><h4 id="selectedDateTitle" class="font-rounded text-base sm:text-lg font-bold text-ink flex items-center gap-2"><span>📅</span><span>選定日期的工作事項</span></h4><span id="selectedDateCount" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-paper text-inkSoft">0 件</span></div>
-<div id="selectedDateTaskList" class="space-y-2.5"></div>
-</div>
-</div>
-<div id="viewList" class="hidden">
-<div class="bg-white border border-milktea rounded-3xl shadow-stationery overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[680px]"><thead><tr class="bg-paper border-b border-milktea text-xs font-bold text-inkSoft"><th class="py-3.5 px-4">工作名稱</th><th class="py-3.5 px-3">分類</th><th class="py-3.5 px-3">截止日期</th><th class="py-3.5 px-3">優先程度</th><th class="py-3.5 px-3">狀態</th><th class="py-3.5 px-4 text-right">操作</th></tr></thead><tbody id="compactListBody" class="divide-y divide-milktea/60 text-sm"></tbody></table></div></div>
-</div>
+
+<!-- 視圖 D：已完成紀錄區 -->
 <div id="viewCompleted" class="hidden space-y-4">
 <div class="bg-white border border-milktea rounded-3xl p-4 sm:p-5 shadow-stationery space-y-4">
 <div class="flex flex-wrap items-center justify-between gap-3"><div><h3 class="font-rounded text-lg font-bold text-ink flex items-center gap-2"><span>🌸</span><span>已完成工作紀錄</span></h3><p class="text-xs text-inkSoft mt-0.5">保留每一次努力的足跡，循環任務的歷史完成紀錄會安全保存不被覆蓋</p></div><span id="completedSummaryBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-sageLight text-sage">共 0 筆紀錄</span></div>
@@ -238,6 +189,7 @@
 </div>
 </section>
 </main>
+
 <!-- 頁尾 -->
 <footer class="mt-auto border-t border-milktea/80 bg-[#FFFDF8]/80 backdrop-blur-sm pb-24 md:pb-0">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
@@ -245,7 +197,8 @@
 <p class="font-rounded text-xs sm:text-sm font-semibold text-inkSoft">© 2026 鄭念慈 版權所有</p>
 </div>
 </footer>
-<!-- 手機版 App 風格底部導覽列（支援大拇指單手操作與安全區域） -->
+
+<!-- 手機版 App 風格底部導覽列 -->
 <nav id="mobileBottomNav" aria-label="行動版主導覽" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FFFDF8]/95 backdrop-blur-lg border-t-2 border-milktea/90 shadow-[0_-6px_20px_rgba(90,70,59,0.08)] safe-pb">
 <div class="max-w-lg mx-auto px-2 pt-1.5 grid grid-cols-5 items-end gap-1">
 <button type="button" data-mobile-view="priority" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold transition cursor-pointer"><span class="text-lg leading-none mb-0.5">🎯</span><span>優先</span></button>
@@ -257,7 +210,8 @@
 <button type="button" data-mobile-view="completed" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold transition cursor-pointer"><span class="text-lg leading-none mb-0.5">✅</span><span>完成</span></button>
 </div>
 </nav>
-<!-- 彈窗1：新增／編輯（手機版底部抽屜樣式，平板／電腦居中視窗） -->
+
+<!-- 彈窗1：新增／編輯 -->
 <div id="taskModal" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
 <div class="bg-cream border-t sm:border border-milkteaDark/60 rounded-t-[28px] sm:rounded-3xl w-full max-w-xl max-h-[92dvh] sm:max-h-[90vh] shadow-2xl flex flex-col overflow-hidden">
 <div class="sm:hidden flex justify-center pt-2.5 pb-1 bg-paper"><span class="w-10 h-1.5 rounded-full bg-milkteaDark/70"></span></div>
@@ -298,20 +252,48 @@
 </div>
 </div>
 </div>
-<!-- 固定於視窗底部的操作列（手機鍵盤彈出也不怕找不到儲存鈕） -->
 <div class="px-4 sm:px-5 py-3 bg-paper border-t border-milktea flex items-center justify-end gap-2.5 shrink-0 safe-pb"><button id="btnCancelTaskModal" type="button" class="flex-1 sm:flex-none px-4 py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-milktea text-ink text-sm font-semibold border border-milkteaDark/40 transition cursor-pointer">取消</button><button type="submit" class="flex-1 sm:flex-none px-6 py-2.5 min-h-[44px] rounded-xl bg-sage hover:bg-[#5B8A71] text-white text-sm font-bold shadow-sm transition cursor-pointer">儲存工作</button></div>
 </form>
 </div>
 </div>
+
 <!-- 彈窗2：備份與設定 -->
 <div id="backupModal" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
 <div class="bg-cream border-t sm:border border-milkteaDark/60 rounded-t-[28px] sm:rounded-3xl w-full max-w-md max-h-[90dvh] shadow-2xl overflow-y-auto safe-pb">
 <div class="sm:hidden flex justify-center pt-2.5 pb-1 bg-paper"><span class="w-10 h-1.5 rounded-full bg-milkteaDark/70"></span></div>
 <div class="px-5 py-3.5 sm:py-4 bg-paper border-b border-milktea flex items-center justify-between"><div class="flex items-center gap-2"><span class="text-xl">💾</span><h3 class="font-rounded text-lg font-bold text-ink">資料備份與設定</h3></div><button id="btnCloseBackupModal" type="button" class="w-9 h-9 rounded-full hover:bg-milktea flex items-center justify-center text-inkSoft transition cursor-pointer">✕</button></div>
+<div class="p-5 space-y-4">
+<div class="bg-butterLight/70 border border-butter/40 rounded-2xl p-3.5 flex items-start gap-2.5"><span class="text-lg shrink-0">💡</span><div class="text-xs text-ink leading-relaxed"><p class="font-bold mb-0.5">定期備份小提醒</p><p>建議定期匯出備份，以避免瀏覽器資料遺失。所有資料皆直接儲存在您的本機瀏覽器中，不需登入也不會上傳至外部伺服器。</p></div></div>
+<div class="grid grid-cols-3 gap-2 text-center bg-paper p-3 rounded-2xl border border-milktea text-xs">
+<div><div id="bkActiveCount" class="font-rounded text-lg font-bold text-ink">0</div><div class="text-inkSoft">待辦事項</div></div>
+<div><div id="bkDoneCount" class="font-rounded text-lg font-bold text-sage">0</div><div class="text-inkSoft">歷史完成</div></div>
+<div><div id="bkRecCount" class="font-rounded text-lg font-bold text-skySoft">0</div><div class="text-inkSoft">循環任務</div></div>
+</div>
+<div class="space-y-2.5">
+<button id="btnExportJson" type="button" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-sage hover:bg-[#5B8A71] text-white font-semibold text-sm shadow-sm transition cursor-pointer"><span>📤</span><span>匯出完整資料（JSON 備份檔）</span></button>
+<label for="importJsonInput" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white hover:bg-paper text-ink font-semibold text-sm border border-milkteaDark transition cursor-pointer"><span>📥</span><span>匯入資料還原（選擇 JSON 檔案）</span></label>
+<input id="importJsonInput" type="file" accept=".json,application/json" class="hidden"/>
+</div>
+<p id="lastBackupInfo" class="text-xs text-center text-inkSoft"></p>
+<div class="pt-3 border-t border-milktea flex items-center justify-center"><button id="btnClearAllData" type="button" class="text-xs font-semibold text-blush hover:underline cursor-pointer">清空所有資料</button></div>
+</div>
+</div>
+</div>
+
+<!-- 彈窗3：通用確認視窗 -->
+<div id="confirmModal" class="hidden fixed inset-0 z-[60] bg-ink/45 backdrop-blur-sm flex items-center justify-center p-4">
+<div class="bg-cream border border-milkteaDark/60 rounded-3xl w-full max-w-sm shadow-2xl p-5 space-y-4">
+<div class="flex items-start gap-3">
+<span id="confirmIcon" class="w-10 h-10 rounded-2xl bg-peachLight text-peach flex items-center justify-center text-xl shrink-0">⚠️</span>
+<div><h4 id="confirmTitle" class="font-rounded text-base font-bold text-ink">確認操作</h4><p id="confirmMessage" class="text-sm text-inkSoft mt-1 leading-relaxed"></p></div>
+</div>
 <div class="flex items-center justify-end gap-2 pt-2"><button id="btnConfirmCancel" type="button" class="px-4 py-2.5 rounded-xl bg-paper hover:bg-milktea text-ink text-sm font-semibold transition cursor-pointer">取消</button><button id="btnConfirmOk" type="button" class="px-4 py-2.5 rounded-xl bg-peach hover:bg-[#D0734D] text-white text-sm font-semibold transition cursor-pointer">確定</button></div>
 </div>
 </div>
+
+<!-- 浮動提示 -->
 <div id="toastContainer" class="fixed bottom-24 md:bottom-5 left-1/2 -translate-x-1/2 z-[70] flex flex-col items-center gap-2 pointer-events-none w-[92%] max-w-md"></div>
+
 <script>
 (function(){'use strict';
 const STORAGE_KEY='teacher_priority_assistant_v1',META_KEY='teacher_priority_assistant_meta_v1';
@@ -539,12 +521,12 @@ function renderAll(){
 
 function updateQuickDateUI(mode){
   state.quickDateMode=mode;$('quickDateInput').value=getQuickDateStr(mode);
-  document.querySelectorAll('.quick-date-chip').forEach(b=>{const a=b.dataset.quickDate===mode;b.className=`quick-date-chip px-3 py-1 rounded-full font-semibold border transition cursor-pointer ${a?'bg-peach text-white border-peach shadow-sm':'bg-paper text-inkSoft border-milktea hover:bg-milktea/70 hover:text-ink'}`;});
+  document.querySelectorAll('.quick-date-chip').forEach(b=>{const a=b.dataset.quickDate===mode;b.className=`quick-date-chip shrink-0 px-3 py-1.5 sm:py-1 rounded-full font-semibold border transition cursor-pointer ${a?'bg-peach text-white border-peach shadow-sm':'bg-paper text-inkSoft border-milktea hover:bg-milktea/70 hover:text-ink'}`;});
 }
 function updateSoundButtonUI(){const on=Boolean(state.meta.soundEnabled);$('soundIcon').textContent=on?'🔔':'🔕';$('btnToggleSound').title=on?'完成任務音效：已開啟（點擊靜音）':'完成任務音效：已靜音（點擊開啟）';}
 function updateModalCategoryUI(n){$('taskCategory').value=n;document.querySelectorAll('.modal-cat-btn').forEach(b=>{const c=getCategoryStyle(b.dataset.modalCat),a=b.dataset.modalCat===n;b.className=`modal-cat-btn py-2 px-2 rounded-xl border text-xs font-semibold transition truncate cursor-pointer ${a?`${c.bg} ${c.text} ${c.border} ring-2 ring-ink/25`:'bg-white text-inkSoft border-milktea hover:bg-paper'}`;});}
-function updateModalImportanceUI(v){$('taskImportance').value=v;const st={normal:'bg-paper text-ink border-milkteaDark ring-2 ring-ink/15',important:'bg-butterLight text-[#9C6F1E] border-butter ring-2 ring-butter/25',very_important:'bg-blushLight text-[#B54B5D] border-blush ring-2 ring-blush/25'};document.querySelectorAll('.imp-btn').forEach(b=>{b.className=`imp-btn py-2.5 px-3 rounded-xl border text-sm font-semibold transition cursor-pointer ${b.dataset.importance===v?st[v]:'bg-white text-inkSoft border-milktea hover:bg-paper'}`;});}
-function updateWeekdayButtonsUI(){document.querySelectorAll('.weekday-btn').forEach(b=>{const a=selectedRecWeekdays.includes(Number(b.dataset.day));b.className=`weekday-btn py-2 rounded-xl border text-xs font-bold transition cursor-pointer ${a?'bg-sage text-white border-sage':'bg-white text-inkSoft border-milktea hover:bg-paper'}`;});updateRecurrencePreview();}
+function updateModalImportanceUI(v){$('taskImportance').value=v;const st={normal:'bg-paper text-ink border-milkteaDark ring-2 ring-ink/15',important:'bg-butterLight text-[#9C6F1E] border-butter ring-2 ring-butter/25',very_important:'bg-blushLight text-[#B54B5D] border-blush ring-2 ring-blush/25'};document.querySelectorAll('.imp-btn').forEach(b=>{b.className=`imp-btn py-2.5 px-2 sm:px-3 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer ${b.dataset.importance===v?st[v]:'bg-white text-inkSoft border-milktea hover:bg-paper'}`;});}
+function updateWeekdayButtonsUI(){document.querySelectorAll('.weekday-btn').forEach(b=>{const a=selectedRecWeekdays.includes(Number(b.dataset.day));b.className=`weekday-btn py-2.5 rounded-xl border text-xs font-bold transition cursor-pointer ${a?'bg-sage text-white border-sage':'bg-white text-inkSoft border-milktea hover:bg-paper'}`;});updateRecurrencePreview();}
 function updateRecurrenceSectionsUI(){
   $('recurrenceOptions').classList.toggle('hidden',!$('taskIsRecurring').checked);
   const t=$('recType').value;$('recWeeklyBox').classList.toggle('hidden',t!=='weekly');$('recMonthlyBox').classList.toggle('hidden',t!=='monthly');$('recSemesterBox').classList.toggle('hidden',t!=='semester');$('recCustomBox').classList.toggle('hidden',t!=='custom');
@@ -620,7 +602,7 @@ function bindEvents(){
   $('mascotAvatarBtn').addEventListener('click',function(){this.classList.remove('animate-mascot-pop');void this.offsetWidth;this.classList.add('animate-mascot-pop');const m=$('mascotMessage'),cs=MASCOT_QUOTES.filter(q=>q!==m.textContent);m.textContent=cs[Math.floor(Math.random()*cs.length)];});
   $('btnCopyTodayList').addEventListener('click',copyPriorityChecklist);$('btnPrintList').addEventListener('click',()=>window.print());
   document.querySelectorAll('.quick-date-chip').forEach(b=>b.addEventListener('click',()=>updateQuickDateUI(b.dataset.quickDate)));
-  $('quickDateInput').addEventListener('change',e=>{state.quickDateMode=e.target.value?'custom':'none';document.querySelectorAll('.quick-date-chip').forEach(b=>{const a=!e.target.value&&b.dataset.quickDate==='none';b.className=`quick-date-chip px-3 py-1 rounded-full font-semibold border transition cursor-pointer ${a?'bg-peach text-white border-peach shadow-sm':'bg-paper text-inkSoft border-milktea hover:bg-milktea/70 hover:text-ink'}`;});});
+  $('quickDateInput').addEventListener('change',e=>{state.quickDateMode=e.target.value?'custom':'none';document.querySelectorAll('.quick-date-chip').forEach(b=>{const a=!e.target.value&&b.dataset.quickDate==='none';b.className=`quick-date-chip shrink-0 px-3 py-1.5 sm:py-1 rounded-full font-semibold border transition cursor-pointer ${a?'bg-peach text-white border-peach shadow-sm':'bg-paper text-inkSoft border-milktea hover:bg-milktea/70 hover:text-ink'}`;});});
   $('btnQuickToFullModal').addEventListener('click',()=>{const dt=$('quickTitleInput').value.trim(),dd=$('quickDateInput').value,dc=$('quickCategorySelect').value,di=$('quickImportanceSelect').value;openTaskModal(null,dd||getTodayStr());if(dt)$('taskTitle').value=dt;updateModalCategoryUI(dc);updateModalImportanceUI(di);});
   $('quickAddForm').addEventListener('submit',e=>{e.preventDefault();const inp=$('quickTitleInput'),title=inp.value.trim();if(!title){showToast('請先輸入要記錄的工作事項名稱喔 ✏️','error');inp.focus();return;}state.tasks.push({id:generateId(),seriesId:null,title,dueDate:$('quickDateInput').value||'',dueTimeType:'none',dueTimeCustom:'',category:$('quickCategorySelect').value,importance:$('quickImportanceSelect').value,notes:'',recurrence:{enabled:false,paused:false},completed:false,completedAt:null,createdAt:new Date().toISOString()});inp.value='';saveToStorage();renderAll();showToast('記下來了！系統已自動排入優先順序 ✨','success');});
   document.querySelectorAll('[data-modal-quick-date]').forEach(b=>b.addEventListener('click',()=>{const v=getQuickDateStr(b.dataset.modalQuickDate);$('taskNoDueDate').checked=false;$('taskDueDate').disabled=false;$('taskDueDate').required=true;$('taskDueDate').value=v;$('dueDateReqStar').classList.remove('hidden');updateRecurrencePreview();}));
@@ -653,6 +635,9 @@ function bindEvents(){
   $('completedSearchInput').addEventListener('input',e=>{state.completedSearch=e.target.value;renderCompletedView();});
   $('completedMonthFilter').addEventListener('change',e=>{state.completedMonth=e.target.value;renderCompletedView();});
   $('completedCategoryFilter').addEventListener('change',e=>{state.completedCategory=e.target.value;renderCompletedView();});
+  $('btnPrevMonth').addEventListener('click',()=>{state.calendarMonth--;if(state.calendarMonth<0){state.calendarMonth=11;state.calendarYear--;}renderAll();});
+  $('btnNextMonth').addEventListener('click',()=>{state.calendarMonth++;if(state.calendarMonth>11){state.calendarMonth=0;state.calendarYear++;}renderAll();});
+  $('btnCalendarToday').addEventListener('click',()=>{const n=new Date();state.calendarYear=n.getFullYear();state.calendarMonth=n.getMonth();state.selectedDateStr=getTodayStr();renderAll();});
   $('calendarGrid').addEventListener('click',e=>{const c=e.target.closest('[data-cal-date]');if(c){state.selectedDateStr=c.dataset.calDate;renderAll();if(window.innerWidth<768)$('calendarSelectedPanel').scrollIntoView({behavior:'smooth',block:'nearest'});}});
   let calTouchX=0;
   $('calendarGrid').addEventListener('touchstart',e=>{if(e.touches.length===1)calTouchX=e.touches[0].clientX;},{passive:true});
@@ -666,7 +651,8 @@ function bindEvents(){
   $('btnOpenBackup').addEventListener('click',openBackupModal);$('btnCloseBackupModal').addEventListener('click',()=>$('backupModal').classList.add('hidden'));$('backupModal').addEventListener('click',e=>{if(e.target===e.currentTarget)$('backupModal').classList.add('hidden');});
   $('btnExportJson').addEventListener('click',exportJsonData);$('importJsonInput').addEventListener('change',e=>{handleImportFile(e.target.files[0]);e.target.value='';});
   $('btnClearAllData').addEventListener('click',()=>openConfirmModal({icon:'🧹',title:'清空所有工作資料？',message:'這將會刪除所有待辦與已完成紀錄，建議先匯出 JSON 備份。確定要清空嗎？',okText:'確定清空',onConfirm:()=>{state.tasks=[];saveToStorage();$('backupModal').classList.add('hidden');renderAll();showToast('已清空所有工作資料。','info');}}));
-  $('btnConfirmCancel').addEventListener('click',closeConfirmModal);$('btnConfirmOk').addEventListener('click',()=>{const cb=confirmCallback;closeConfirmModal();if(typeof cb==='function')cb();});$('confirmModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeConfirmModal();});
+  $('btnConfirmCancel').addEventListener('click',closeConfirmModal);$('btnConfirmOk').addEventListener('click',()=>{const cb=confirmCallback;closeConfirmModal();if(typeof cb==='function')cb();});
+  $('confirmModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeConfirmModal();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeTaskModal();closeConfirmModal();$('backupModal').classList.add('hidden');}});
 }
 
